@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f766e">
+  <title>فارماکوپه شرکت نفت — جستجوی دارو</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>فارماکوپه شرکت نفت</h1>
+    <p>جستجوی دارو بر اساس نام یا کد و نمایش شرایط تجویز</p>
+  </header>
+
+  <main>
+    <div class="loading" id="loading">
+      <div class="spinner"></div>
+      <p>در حال بارگذاری داده‌های فارماکوپه…</p>
+    </div>
+
+    <div class="error" id="error" hidden>
+      <p id="error-text"></p>
+      <button id="retry" class="btn">تلاش مجدد</button>
+    </div>
+
+    <div id="app" hidden>
+      <nav class="tabs" id="tabs" aria-label="انتخاب لیست"></nav>
+
+      <div class="controls">
+        <div class="segmented" id="mode" role="tablist" aria-label="نوع جستجو">
+          <button type="button" data-mode="name" class="active">نام دارو</button>
+          <button type="button" data-mode="code">کد دارو</button>
+        </div>
+        <div class="search-box">
+          <input id="q" type="search" autocomplete="off" inputmode="text" placeholder="نام دارو را وارد کنید">
+          <button id="clear" type="button" aria-label="پاک کردن" hidden>×</button>
+        </div>
+      </div>
+
+      <details class="notes" id="notes" hidden>
+        <summary>تبصره‌های این لیست</summary>
+        <div id="notes-body"></div>
+      </details>
+
+      <p class="result-meta" id="meta"></p>
+      <div class="cards" id="results"></div>
+      <button class="btn load-more" id="more" hidden>نمایش نتایج بیشتر</button>
+    </div>
+  </main>
+
+  <footer class="app-footer">داده‌ها: فارماکوپه شرکت نفت — فرمولاری ۱۴۰۵/۰۱</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
